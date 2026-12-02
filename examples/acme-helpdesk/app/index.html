@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme Helpdesk (fictional demo app)</title>
+<style>
+  :root { --ink:#16213a; --muted:#66738c; --line:#e5e9f1; --bg:#f5f7fb; --accent:#6d4aff; --ok:#14865b; --warn:#c77700; --bad:#d4334f; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:15px/1.45 -apple-system, system-ui, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
+  aside { background:#fff; border-right:1px solid var(--line); padding:26px 16px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; margin:0 10px 30px; }
+  .brand i { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#6d4aff,#a78bfa); display:inline-block; }
+  nav a { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; color:var(--muted); text-decoration:none; font-weight:550; margin-bottom:4px; }
+  nav a.on { background:#f0ecff; color:var(--accent); }
+  nav a span { margin-left:auto; font-size:12px; background:#f0ecff; color:var(--accent); border-radius:999px; padding:1px 8px; }
+  main { padding:30px 40px; }
+  h1 { font-size:28px; letter-spacing:-.01em; } .lede { color:var(--muted); margin:4px 0 24px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; }
+  table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:14px 18px; border-bottom:1px solid var(--line); }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); background:#fafbfd; }
+  .pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:650; }
+  .p-ok { background:#e7f6ef; color:var(--ok); } .p-warn { background:#fff3df; color:var(--warn); } .p-bad { background:#fde8ec; color:var(--bad); } .p-ai { background:#f0ecff; color:var(--accent); }
+  .muted { color:var(--muted); font-size:13px; }
+  .btn { display:inline-block; padding:9px 16px; border-radius:10px; border:1px solid var(--line); background:#fff; font-weight:650; color:var(--ink); text-decoration:none; cursor:pointer; }
+  .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .view { display:none; } .view.on { display:block; }
+  .grid { display:grid; grid-template-columns:1.4fr 1fr; gap:22px; }
+  .msg { padding:16px 20px; border-bottom:1px solid var(--line); } .msg b { display:block; margin-bottom:4px; } .msg .muted { float:right; }
+  .assist { padding:22px; } .assist h3 { font-size:16px; margin-bottom:10px; } .reason { background:#fff8ec; border:1px solid #f5d9a8; border-radius:12px; padding:14px 16px; margin:12px 0; }
+  .quote { background:#f6f4ff; border-left:3px solid var(--accent); padding:10px 12px; border-radius:8px; margin:8px 0; font-size:14px; }
+  .draft { border:1px solid var(--line); border-radius:12px; padding:14px; margin:12px 0 16px; background:#fcfcff; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:22px; }
+  .kpi { padding:20px; } .kpi b { display:block; font-size:34px; letter-spacing:-.02em; margin-top:6px; } .kpi small { color:var(--ok); font-weight:650; }
+  .chart { padding:24px; } .bars { display:flex; align-items:flex-end; gap:14px; height:220px; margin-top:18px; border-bottom:1px solid var(--line); }
+  .bars div { flex:1; background:linear-gradient(#a78bfa,#6d4aff); border-radius:8px 8px 0 0; position:relative; }
+  .bars div span { position:absolute; bottom:-24px; left:0; right:0; text-align:center; font-size:12px; color:var(--muted); }
+  .toast { position:fixed; right:30px; bottom:30px; background:var(--ink); color:#fff; padding:14px 18px; border-radius:12px; display:none; font-weight:600; }
+  .toast.on { display:block; }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><i></i>Acme Helpdesk</div>
+  <nav>
+    <a href="#inbox" data-view="inbox">Inbox <span>12</span></a>
+    <a href="#ticket" data-view="ticket">Conversation</a>
+    <a href="#insights" data-view="insights">Insights</a>
+  </nav>
+</aside>
+<main>
+  <section class="view" id="inbox">
+    <h1>Inbox</h1><p class="lede">Every customer conversation, with response timers and AI checks.</p>
+    <div class="card">
+      <table id="inbox-table">
+        <thead><tr><th>Customer</th><th>Subject</th><th>First response</th><th>AI check</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="view" id="ticket">
+    <h1>Order #A-1042 arrived damaged</h1><p class="lede">Maya Chen · maya.chen@example.com · Email · opened 09:12</p>
+    <div class="grid">
+      <div class="card" id="thread">
+        <div class="msg"><b>Maya Chen <span class="muted">09:12</span></b>My blender arrived with a cracked jar. I need it for a party on Saturday.</div>
+        <div class="msg"><b>Jordan (support) <span class="muted">09:31</span></b>Sorry to hear that! I have logged the damage report for you.</div>
+        <div class="msg"><b>Maya Chen <span class="muted">09:40</span></b>Will a replacement arrive before Saturday?</div>
+        <div class="msg"><b>Jordan (support) <span class="muted">09:52</span></b>Someone from the team will look into shipping options.</div>
+      </div>
+      <div class="card assist" id="assist">
+        <h3>AI review <span class="pill p-ai">suggestion</span></h3>
+        <div class="reason" id="reason"><b>Needs a human look</b><br>The customer asked for a delivery date; the reply gives no date and no owner.</div>
+        <div class="quote" id="quote1">09:40 · "Will a replacement arrive before Saturday?"</div>
+        <div class="quote" id="quote2">09:52 · "Someone from the team will look into shipping options."</div>
+        <div class="draft" id="draft"><b>Suggested reply</b><br>I've sent a replacement by express today; it arrives Friday by 18:00. I'll email you the tracking link within the hour. — Jordan</div>
+        <a class="btn primary" id="approve">Approve &amp; send</a> <a class="btn">Edit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="insights">
+    <h1>Insights</h1><p class="lede">This week, calculated from message timestamps.</p>
+    <div class="kpis">
+      <div class="card kpi" id="kpi-frt">Median first response<b>11 min</b><small>▼ 4 min vs last week</small></div>
+      <div class="card kpi" id="kpi-resolved">Resolved in one reply<b>68%</b><small>▲ 6 pts</small></div>
+      <div class="card kpi" id="kpi-flags">AI flags reviewed<b>41 / 44</b><small>3 waiting</small></div>
+      <div class="card kpi" id="kpi-csat">Customer rating<b>4.7</b><small>▲ 0.2</small></div>
+    </div>
+    <div class="card chart" id="chart"><b>Conversations per day</b>
+      <div class="bars"><div style="height:58%"><span>Mon</span></div><div style="height:74%"><span>Tue</span></div><div style="height:66%"><span>Wed</span></div><div style="height:88%"><span>Thu</span></div><div style="height:79%"><span>Fri</span></div><div style="height:34%"><span>Sat</span></div><div style="height:28%"><span>Sun</span></div></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast">Reply sent · tracking link scheduled</div>
+<script>
+  const rows = [
+    ['Maya Chen', 'Order #A-1042 arrived damaged', '19 min', ['Needs review', 'p-warn']],
+    ['Omar Haddad', 'Change delivery address', '6 min', ['No concern', 'p-ok']],
+    ['Lena Fischer', 'Refund for cancelled order', '42 min', ['Needs review', 'p-warn']],
+    ['Priya Nair', 'Invoice copy for company', '4 min', ['No concern', 'p-ok']],
+    ['Tom Becker', 'Missing item in parcel', '1 h 12 min', ['Late reply', 'p-bad']],
+    ['Ana Souza', 'How to apply a voucher', '3 min', ['No concern', 'p-ok']],
+    ['Kenji Mori', 'Warranty for blender motor', '9 min', ['No concern', 'p-ok']],
+  ];
+  document.querySelector('#inbox-table tbody').innerHTML = rows.map(([c, s, f, [label, cls]], i) =>
+    `<tr id="row-${i}"><td><b>${c}</b><div class="muted">${c.toLowerCase().replace(' ', '.')}@example.com</div></td><td>${s}</td><td>${f}</td>
+     <td><span class="pill ${cls}">${label}</span></td><td><a class="btn" href="#ticket">Open</a></td></tr>`).join('');
+  const show = () => {
+    const v = (location.hash || '#inbox').slice(1);
+    document.querySelectorAll('.view').forEach((el) => el.classList.toggle('on', el.id === v));
+    document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('on', a.dataset.view === v));
+  };
+  addEventListener('hashchange', show); show();
+  document.getElementById('approve').addEventListener('click', () => document.getElementById('toast').classList.add('on'));
+</script>
+</body>
+</html>

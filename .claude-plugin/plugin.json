@@ -1,0 +1,19 @@
+{
+  "name": "product-film",
+  "version": "0.1.0",
+  "description": "Build demo, launch and walkthrough videos of any software product in code: real screens on fictional data, captions, music, 1080p/4K export.",
+  "author": {
+    "name": "Sergei Misoian"
+  },
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "demo",
+    "product film",
+    "playwright",
+    "ffmpeg",
+    "launch video"
+  ],
+  "homepage": "https://github.com/SergeiMisoian/product-film-kit",
+  "repository": "https://github.com/SergeiMisoian/product-film-kit"
+}

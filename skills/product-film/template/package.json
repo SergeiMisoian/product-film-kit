@@ -1,0 +1,17 @@
+{
+  "name": "product-film",
+  "private": true,
+  "type": "module",
+  "description": "A product film built in code with product-film-kit.",
+  "scripts": {
+    "doctor": "node film.mjs doctor",
+    "capture": "node capture.mjs",
+    "check": "node film.mjs check",
+    "draft": "node film.mjs render",
+    "final": "node film.mjs render --final"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright-core": "^1.47.0"
+  }
+}

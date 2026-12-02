@@ -1,0 +1,207 @@
+{
+  "product": "Acme Helpdesk",
+  "windowLabel": "support workspace",
+  "bpm": 100,
+  "badge": "Demo data · fictional",
+  "brand": {
+    "accent": "#6d4aff",
+    "ink": "#16213a",
+    "background": "#f5f7fb"
+  },
+  "audio": {
+    "music": {
+      "provider": "synth"
+    },
+    "lufs": -16
+  },
+  "scenes": [
+    {
+      "type": "title",
+      "beats": 9,
+      "headline": "Every customer reply, *checked before it ships.*",
+      "sub": "Acme Helpdesk for support teams",
+      "chips": [
+        "Email",
+        "Chat",
+        "AI review"
+      ]
+    },
+    {
+      "type": "statement",
+      "beats": 12,
+      "eyebrow": "The challenge",
+      "headline": "Hundreds of conversations, a few that matter most.",
+      "sub": "Finding them by hand is slow, and the risky ones slip through."
+    },
+    {
+      "type": "screen",
+      "beats": 12,
+      "shot": "inbox",
+      "eyebrow": "Inbox",
+      "headline": "Every conversation, already triaged.",
+      "sub": "Response timers from message timestamps, and every risky reply surfaced.",
+      "camera": [
+        {
+          "y": 0
+        },
+        {
+          "at": 3,
+          "dur": 3,
+          "focus": "table",
+          "zoom": 1.15
+        }
+      ],
+      "highlights": [
+        {
+          "at": 6,
+          "box": "flagged",
+          "tone": "warn",
+          "tag": "Needs a human look",
+          "pad": 6
+        },
+        {
+          "at": 8,
+          "box": "late",
+          "tone": "bad",
+          "tag": "Late first reply",
+          "pad": 6
+        }
+      ],
+      "click": {
+        "at": 11,
+        "box": "open"
+      }
+    },
+    {
+      "type": "screen",
+      "beats": 14,
+      "shot": "ticket",
+      "eyebrow": "Reply assistant",
+      "headline": "It shows *why* a reply needs care.",
+      "sub": "It points to the exact messages and drafts a clearer answer for the agent to approve.",
+      "camera": [
+        {
+          "focus": "reason",
+          "zoom": 1.15,
+          "margin": 0.3
+        }
+      ],
+      "highlights": [
+        {
+          "at": 3,
+          "until": 7,
+          "box": "reason",
+          "tone": "warn"
+        },
+        {
+          "at": 7,
+          "until": 11,
+          "box": "quote1"
+        },
+        {
+          "at": 7.5,
+          "until": 11,
+          "box": "quote2",
+          "tag": "09:40 and 09:52, quoted"
+        },
+        {
+          "at": 11.5,
+          "box": "draft",
+          "tone": "ok"
+        }
+      ]
+    },
+    {
+      "type": "screen",
+      "beats": 11,
+      "shot": "sent",
+      "eyebrow": "Human decision",
+      "headline": "A person approves. Then it ships.",
+      "sub": "Nothing reaches the customer without a click from your team.",
+      "camera": [
+        {
+          "focus": "toast",
+          "zoom": 1.7,
+          "align": "center"
+        }
+      ],
+      "highlights": [
+        {
+          "at": 2,
+          "box": "toast",
+          "tone": "ok",
+          "tag": "Sent after approval",
+          "tagPos": "above"
+        }
+      ]
+    },
+    {
+      "type": "screen",
+      "beats": 12,
+      "shot": "insights",
+      "eyebrow": "Insights",
+      "headline": "See the week in one glance.",
+      "sub": "Median first response, one-touch resolution and open flags for the week.",
+      "camera": [
+        {
+          "y": 0
+        },
+        {
+          "at": 6,
+          "dur": 3,
+          "y": 160,
+          "zoom": 1.1
+        }
+      ],
+      "highlights": [
+        {
+          "at": 3,
+          "until": 7,
+          "box": "frt",
+          "tag": "11 min median first response"
+        },
+        {
+          "at": 8,
+          "box": "flags",
+          "tone": "warn",
+          "tag": "3 flags still waiting"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "beats": 12,
+      "eyebrow": "Why teams like it",
+      "headline": "Faster replies, fewer surprises.",
+      "cards": [
+        {
+          "icon": "person",
+          "title": "Agents stay in charge",
+          "text": "Nothing is sent without a click."
+        },
+        {
+          "icon": "clock",
+          "title": "Points to the moment",
+          "text": "Every flag links to the exact messages."
+        },
+        {
+          "icon": "chart",
+          "title": "Measured, not guessed",
+          "text": "Metrics come from message timestamps."
+        },
+        {
+          "icon": "lock",
+          "title": "Your data stays yours",
+          "text": "Conversations stay in your workspace."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "beats": 10,
+      "headline": "Acme Helpdesk",
+      "sub": "Answer faster. Check smarter.",
+      "note": "All names and conversations in this film are fictional demo data."
+    }
+  ]
+}

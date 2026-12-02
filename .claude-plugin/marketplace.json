@@ -1,0 +1,15 @@
+{
+  "name": "product-film-kit",
+  "owner": {
+    "name": "Sergei Misoian",
+    "url": "https://github.com/SergeiMisoian"
+  },
+  "plugins": [
+    {
+      "name": "product-film",
+      "source": "./",
+      "description": "Build demo, launch and walkthrough videos of any software product in code."
+    }
+  ],
+  "description": "Claude Code plugin for building product demo videos in code."
+}

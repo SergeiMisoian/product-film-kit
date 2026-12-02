@@ -1,0 +1,11 @@
+node_modules/
+build/
+.DS_Store
+examples/*/film/shots/
+examples/*/film/engine/
+examples/*/film/lib/
+examples/*/film/film.mjs
+examples/*/film/film.html
+examples/*/film/package.json
+examples/*/film/package-lock.json
+examples/*/film/.gitignore

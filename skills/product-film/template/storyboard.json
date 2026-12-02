@@ -1,0 +1,27 @@
+{
+  "product": "Your Product",
+  "windowLabel": "app",
+  "bpm": 100,
+  "badge": "Demo data · fictional",
+  "brand": { "accent": "#2f6feb", "ink": "#0f1b33", "background": "#f3f6fb" },
+  "audio": { "music": { "provider": "synth" }, "lufs": -16 },
+  "scenes": [
+    { "type": "title", "beats": 9, "headline": "One line about what it does, *the key benefit.*", "sub": "Product name for whom" },
+    { "type": "statement", "beats": 11, "eyebrow": "The challenge", "headline": "The problem in one sentence.", "sub": "Why it matters to this audience." },
+    {
+      "type": "screen", "beats": 12, "shot": "home",
+      "eyebrow": "Feature", "headline": "What this screen proves.", "sub": "One supporting sentence.",
+      "camera": [{ "y": 0 }],
+      "highlights": []
+    },
+    {
+      "type": "cards", "beats": 12, "eyebrow": "Why trust it", "headline": "The promise, in plain words.",
+      "cards": [
+        { "icon": "shield", "title": "Principle one", "text": "Short proof." },
+        { "icon": "clock", "title": "Principle two", "text": "Short proof." },
+        { "icon": "person", "title": "Principle three", "text": "Short proof." }
+      ]
+    },
+    { "type": "end", "beats": 10, "headline": "Your Product", "sub": "Tagline.", "note": "All names and data in this film are fictional demo data." }
+  ]
+}
