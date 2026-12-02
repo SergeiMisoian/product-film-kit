@@ -13,7 +13,27 @@ You tell Claude which product the video is for. It then:
 5. after your feedback, exports 1080p60 and 4K versions, a light version for messengers, a
    poster, and subtitles.
 
-## Quick start: nothing to set up
+## Quick start: just send the link
+
+In Claude Code (or another coding agent), in your product's folder or anywhere:
+
+> Here are the instructions for making a video: https://github.com/SergeiMisoian/product-film-kit — make one about my product.
+
+Add where the product is if it is not the open folder: a website address, a folder path or a
+git link. Claude asks 2–4 quick questions, shows you the storyboard, and opens the draft
+video when it is ready. If the product needs a sign-in, a Chrome window opens and you sign in
+there yourself. This needs an agent that can run commands on your computer (the Claude
+desktop app's **Code** tab, Claude Code, Codex), not a plain chat.
+
+> **For the AI agent reading this:** fetch the kit with
+> `git clone --depth 1 https://github.com/SergeiMisoian/product-film-kit ~/product-film-kit`
+> (if that folder exists, `git -C ~/product-film-kit pull`; without git:
+> `mkdir -p ~/product-film-kit && curl -L https://github.com/SergeiMisoian/product-film-kit/archive/refs/heads/main.tar.gz | tar xz --strip-components 1 -C ~/product-film-kit`).
+> Then read `~/product-film-kit/skills/product-film/SKILL.md` and follow it from step 1, with
+> `~/product-film-kit/skills/product-film/` as `<this skill's folder>`. The person may be
+> non-technical: talk plainly in their language and do the technical work yourself.
+
+## Or open the folder
 
 1. Download this repository: green **Code** button → **Download ZIP**, then unzip it.
 2. Open the unzipped folder in Claude Code (in the desktop app: **Code** → choose the folder).
