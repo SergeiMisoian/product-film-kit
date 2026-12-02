@@ -25,13 +25,13 @@ export function chromePath() {
   return (CHROME_CANDIDATES[os.platform()] || []).find((p) => fs.existsSync(p)) || null;
 }
 
-export async function launchBrowser() {
+export async function launchBrowser({ headless = true } = {}) {
   const { chromium } = await import('playwright-core');
   const executablePath = chromePath();
   if (!executablePath) {
     throw new Error('Chrome not found. Install Google Chrome or set CHROME_PATH to a Chromium-based browser.');
   }
-  return chromium.launch({ executablePath, headless: true });
+  return chromium.launch({ executablePath, headless });
 }
 
 export async function ffmpegPath() {

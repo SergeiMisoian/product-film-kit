@@ -51,7 +51,9 @@ levels below 1 that would leave empty space.
 
 **Highlight:** `{ "at": 6, "until": 11, "box": "flagged", "tone": "accent" | "ok" | "warn" | "bad",
 "tag": "Short label", "tagPos": "below" | "above" | "left" | "right", "pad": 10, "radius": 14 }`.
-`until` defaults to the scene end. Keep tags to ~5 words.
+`until` defaults to the scene end; a hand-off (`until` = the next highlight's `at`) is fine.
+Keep tags to ~5 words, and keep them off the click target; `check` cannot see the UI under a
+tag, so look at the contact sheet for tags covering important text.
 
 **Click:** `{ "at": 11, "box": "open", "from": [260, 180] }` — the cursor travels for ~2.5 beats
 from the screen offset `from` and clicks on beat `at`.
@@ -65,5 +67,6 @@ from the screen offset `from` and clicks on beat `at`.
 
 ## Proven pacing (explainer, 100 BPM)
 
-title 9 · statement 11–12 · screens 10–14 each · cards 12 · end 10 → 60–80 s for 4–5 screens.
+title 9 · statement 11–12 · screens 10–14 each · cards 12 · end 10 → about 57 s with 4 screens
+at the low end; use 5 screens or longer screen scenes for a 60–90 s explainer.
 Highlights about 3 beats apart; a tag stays at least 3 beats.

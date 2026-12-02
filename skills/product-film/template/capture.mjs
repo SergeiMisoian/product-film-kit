@@ -11,6 +11,8 @@ const kit = await startCapture({
 });
 
 try {
+  // Signed-in product: run `node film.mjs login <url>` first, then pass the saved session:
+  // const page = await kit.page(APP, { storageState: 'build/session.json' });
   const page = await kit.page(APP);
   await kit.shot(page, 'home', {
     targets: {

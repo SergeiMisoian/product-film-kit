@@ -244,7 +244,9 @@
     tw(ripple, at, 0.01, { x: [x, x], y: [y, y] }, 'linear');
     tw(ripple, at, 0.6, { opacity: [0.9, 0], scale: [0.3, 1.4] }, 'outCubic');
     sfx(at, 'click', 0.9);
-    clicks.push({ t: at, x, y, scene: idx });
+    const [l, tp] = toScreen(st, camAt(st, at), b[0], b[1]);
+    const [r, bm] = toScreen(st, camAt(st, at), b[0] + b[2], b[1] + b[3]);
+    clicks.push({ t: at, x, y, scene: idx, rect: { left: l, top: tp, right: r, bottom: bm } });
   }
 
   // ------------------------------------------------------------------ scenes
@@ -403,15 +405,18 @@
     for (let t = 0; t < DURATION; t += 0.2) {
       seek(t);
       const tags = [...document.querySelectorAll('.tag')].filter((e) => +e.style.opacity > 0.6);
-      const rings = [...document.querySelectorAll('.hl')].filter((e) => +e.style.opacity > 0.6);
+      // Rings at full strength only, so a hand-off (one highlight's `until` = the next one's `at`) is not an overlap.
+      const rings = [...document.querySelectorAll('.hl')].filter((e) => +e.style.opacity > 0.9);
+      const aiming = clicks.filter((c) => t >= c.t - bt(2.6) && t <= c.t + 0.3);
       const caps = [...document.querySelectorAll('.cap')].filter((e) => +getComputedStyle(e).opacity > 0.6);
       tags.forEach((tag, i) => {
         const r = tag.getBoundingClientRect();
         if (!inside(r, vpRect)) note(+tag.dataset.scene, `tag "${tag.textContent}" is cut off by the window edge`, t);
         tags.slice(i + 1).forEach((other) => { if (overlap(r, other.getBoundingClientRect())) note(+tag.dataset.scene, `tags "${tag.textContent}" and "${other.textContent}" overlap`, t); });
         caps.forEach((c) => { if (overlap(r, c.getBoundingClientRect())) note(+tag.dataset.scene, `tag "${tag.textContent}" overlaps the caption`, t); });
+        aiming.forEach((c) => { if (overlap(r, c.rect)) note(+tag.dataset.scene, `tag "${tag.textContent}" covers the click target (use tagPos or end the tag earlier)`, t); });
         rings.forEach((ring) => {
-          if (ring.dataset.id !== tag.dataset.ring && overlap(r, ring.getBoundingClientRect())) {
+          if (+tag.style.opacity > 0.9 && ring.dataset.id !== tag.dataset.ring && overlap(r, ring.getBoundingClientRect())) {
             note(+tag.dataset.scene, `tag "${tag.textContent}" covers another highlight (use tagPos or move the tag)`, t);
           }
         });

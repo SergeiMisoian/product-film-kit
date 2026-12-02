@@ -3,6 +3,7 @@
 //
 //   node film.mjs init <dir>      copy this kit into a new film folder
 //   node film.mjs doctor          check Node, Chrome, ffmpeg and dependencies
+//   node film.mjs login <url>     open Chrome so the person signs in; saves build/session.json
 //   node film.mjs check           lint the storyboard and make build/contact-sheet.png
 //   node film.mjs stills 3,12.5   render single frames to build/stills/
 //   node film.mjs render          draft: 1080p30 with sound -> build/film-draft.mp4
@@ -107,7 +108,8 @@ async function encode({ fps, dir, out, scale = '1920:1080', crf = 17, outFps = n
   await ffmpeg([
     '-y', '-framerate', String(fps), '-i', path.join(dir, '%05d.jpg'), '-i', path.join(BUILD, 'mix.wav'),
     ...(outFps ? ['-r', String(outFps)] : []),
-    '-vf', `scale=${scale}:flags=lanczos:out_range=tv,format=yuv420p`, '-color_range', 'tv',
+    '-vf', `scale=${scale}:flags=lanczos:out_range=tv:out_color_matrix=bt709,format=yuv420p`,
+    '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-profile:v', 'high', '-x264-params', 'aq-mode=3',
     '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', out,
   ]);
@@ -145,6 +147,29 @@ const commands = {
     console.log(`✓ Film folder ready: ${target}\n  Next: cd "${target}" && npm install && node film.mjs doctor`);
   },
 
+  async login() {
+    const target = rest[0];
+    if (!target) throw new Error('Usage: node film.mjs login <url>');
+    const file = path.join(BUILD, 'session.json');
+    fs.mkdirSync(BUILD, { recursive: true });
+    const { launchBrowser } = await import('./lib/tools.mjs');
+    const browser = await launchBrowser({ headless: false });
+    const ctx = await browser.newContext({ viewport: null });
+    const page = await ctx.newPage();
+    await page.goto(target);
+    console.log('A Chrome window is open. Sign in there (a demo or test account), then close the window.');
+    let open = true;
+    page.on('close', () => { open = false; });
+    browser.on('disconnected', () => { open = false; });
+    // Save the session every second while the window is open; the last save wins.
+    while (open) {
+      await ctx.storageState({ path: file }).catch(() => {});
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+    await browser.close().catch(() => {});
+    console.log(`✓ Session saved to ${file} (stays on this computer; build/ is ignored by git).`);
+  },
+
   async doctor() {
     const ok = (good, label, hint = '') => console.log(`${good ? '✓' : '✗'} ${label}${!good && hint ? `\n    → ${hint}` : ''}`);
     const major = +process.versions.node.split('.')[0];
@@ -165,7 +190,7 @@ const commands = {
       const sb = readJSON(path.join(ROOT, 'storyboard.json'), { scenes: [] });
       const minutes = (sb.scenes || []).reduce((sum, sc) => sum + (sc.beats || 12), 0) * (60 / (sb.bpm || 100)) / 60;
       const need = Math.max(1, minutes * 2.5 + 0.5);
-      ok(gb > need, `${gb.toFixed(0)} GB free disk (a final render of this film needs about ${need.toFixed(1)} GB of temporary frames)`,
+      ok(gb > need, `${gb.toFixed(0)} GB free disk (a final render of the current storyboard needs about ${need.toFixed(1)} GB of temporary frames)`,
         'Free some disk space, or render the draft only.');
     } catch { /* statfs unsupported */ }
     ok(fs.existsSync(path.join(ROOT, 'storyboard.json')), 'storyboard.json present');
@@ -233,7 +258,7 @@ const commands = {
   },
 
   help() {
-    console.log(fs.readFileSync(url.fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 11).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    console.log(fs.readFileSync(url.fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1).filter((l, i, a) => a.slice(0, i + 1).every((x) => x.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   },
 };
 

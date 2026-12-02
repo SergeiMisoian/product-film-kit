@@ -9,3 +9,6 @@ examples/*/film/film.html
 examples/*/film/package.json
 examples/*/film/package-lock.json
 examples/*/film/.gitignore
+
+# Films made inside this folder
+films/

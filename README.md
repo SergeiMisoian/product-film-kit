@@ -13,16 +13,28 @@ You tell Claude which product the video is for. It then:
 5. after your feedback, exports 1080p60 and 4K versions, a light version for messengers, a
    poster, and subtitles.
 
-## Install
+## Quick start: nothing to set up
 
-In Claude Code:
+1. Download this repository: green **Code** button → **Download ZIP**, then unzip it.
+2. Open the unzipped folder in Claude Code (in the desktop app: **Code** → choose the folder).
+3. Write what you want and where the product is:
+
+   > Make a video about my product: https://app.example.com
+
+   A folder path or a git link works too. Claude asks 2–4 quick questions, shows you the
+   storyboard, and opens the draft video when it is ready. If the product needs a sign-in,
+   a Chrome window opens and you sign in there yourself.
+
+The same works in other coding agents that read `AGENTS.md`, such as Codex.
+
+## Or install it as a Claude Code plugin
+
+Then it works in any project folder, without downloading anything:
 
 ```
 /plugin marketplace add SergeiMisoian/product-film-kit
 /plugin install product-film@product-film-kit
 ```
-
-Then, in your product's project folder:
 
 > Make a 60-second demo video of this product for our leadership team.
 
@@ -74,6 +86,7 @@ node capture.mjs && node film.mjs check && node film.mjs render
 | Command | What it does |
 |---|---|
 | `node film.mjs doctor` | Checks that Node, Chrome, ffmpeg and disk space are ready |
+| `node film.mjs login <url>` | Opens Chrome so you sign in; captures reuse the saved session |
 | `node capture.mjs` | Captures the screens and measures the elements |
 | `node film.mjs check` | Runs the storyboard checks and writes `build/contact-sheet.png` |
 | `node film.mjs stills 3,12.5` | Renders single frames to inspect |

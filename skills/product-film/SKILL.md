@@ -14,10 +14,24 @@ sensible default.
 
 ### 1. Recon (no questions yet)
 
-Read the product: how to run it locally, whether it has a demo/seed/sandbox mode, its key
-screens and flows, its brand accent colour (CSS variables) and logo. Done when you know how
-you will show the product on **fictional data**: an existing demo mode, a seed script you will
-write, or a small demo server.
+Find the product: the folder you are in, a folder path or git link the person gave, or a
+website address. If they named nothing and the current folder is not a product, that is the
+one thing to ask now. Film a **copy** of code products: clone or export (`git archive`, or a
+plain copy) into `films/<product>/source/` and run it from there, because demo flows write data.
+
+Read the product: how to run it, whether it has a demo/seed/sandbox mode, its key screens and
+flows, its brand accent colour (CSS variables) and logo. Done when you know how you will show
+the product on **fictional data**:
+
+- **Code you can run**: its demo mode, or demo data you write into the film folder
+  (`seed/`) that `capture.mjs` copies or loads into `source/` before every run, so each
+  capture starts from the same state.
+- **Only a website**: open it with `capture.mjs`. Behind a sign-in, ask for a demo or test
+  account and run `node film.mjs login <url>` in the background: a Chrome window opens, the
+  person signs in themselves and closes it, and captures reuse `build/session.json`. Never
+  type their password. An account full of real customers will be blocked by the privacy guard;
+  then ask for a demo account or offer to build look-alike demo screens from the product's
+  code.
 
 ### 2. One question round
 
@@ -25,22 +39,28 @@ Ask at most 4 questions in a single round (use the multiple-choice question tool
 available), each with the default listed first. Skip any question the request already answers.
 
 - **Goal and audience** — only if not obvious: who watches, what they should decide.
+  Default: people new to the product, who should understand what it does and why it helps.
 - **Format** — explainer 60–90 s (default) · launch teaser 30–40 s · walkthrough 2–3 min.
 - **Language** of on-screen text — default: the language of the request.
 - **Sound** — synthesized music (default, free) · their own track file · a connected music
   provider (e.g. Epidemic Sound MCP) · no sound. Voice-over is optional; see
   [`reference/audio.md`](reference/audio.md).
 
-Done when every open answer has a value, chosen or default.
+Done when every open answer has a value, chosen or default. When nobody can answer (a
+non-interactive run), take the defaults and list them in your report.
 
 ### 3. Set up the film folder
 
 ```bash
-node <this skill's folder>/template/film.mjs init film   # creates ./film next to the product, or in a scratch folder
-cd film && npm install && node film.mjs doctor
+node <this skill's folder>/template/film.mjs init films/<product>
+cd films/<product> && npm install && node film.mjs doctor
 ```
 
-Done when `doctor` shows no ✗.
+`films/` lives in the current folder. When that folder is someone's git repository, add
+`films/` to its `.git/info/exclude` so the film never gets committed with their code.
+
+Done when `doctor` shows no ✗. For a ✗, fix it yourself when you can (`npm install`), or give
+the person one plain step (for example "install Node from nodejs.org, then tell me").
 
 ### 4. Capture real screens
 
@@ -75,23 +95,30 @@ node film.mjs render            # build/film-draft.mp4, about a minute
 node film.mjs render --final    # 1080p60, 4K master, light share version, poster.png, captions.srt
 ```
 
-Send the draft first. Take feedback as timecode + short note and iterate. When a feedback round
+Send the draft first: give its full path and open it for the person (`open` on macOS,
+`start` on Windows, `xdg-open` on Linux). Take feedback as timecode + short note and iterate. When a feedback round
 changes the product itself, re-capture and keep the previous film folder as `v1/`, `v2/`.
 
 ### 8. Hand over
 
-Write `film/README.md`: the storyboard table, commands, the claims check (which on-screen
-statements were verified where; numbers are demo data). Stop every server or database you
-started. Report what the film shows, what the person must judge themselves (music taste,
+Write `README.md` in the film folder: the storyboard table, commands, the claims check (which
+on-screen statements were verified where; numbers are demo data). Stop every server or
+database you started. Report in plain words: where the video files are (full paths, which one
+to send in a chat), what the film shows, what the person must judge themselves (music taste,
 wording), and what was left out.
 
 ## Ground rules
 
 - **Fictional data only.** Names like "Demo Agent A" or "Maya Chen", emails `@example.com`,
   phones in fictional ranges (`+1 555 01xx`). The badge "Demo data · fictional" stays on
-  screen during product scenes; the end card repeats it.
-- **Real UI only**: every product frame is a screenshot of the running product.
-- **Verifiable claims**: check each caption against the code or docs before it goes in.
+  screen during product scenes, in the film's language (`badge` in the storyboard); the end
+  card repeats it. When the guard flags an address the product itself writes, add exactly that
+  address to `allow`. Tell the person about real-looking personal data you found in their
+  product.
+- **Real UI only**: every product frame is a screenshot of the running product, in its own
+  language; captions may use another.
+- **Verifiable claims**: check each caption, and each product message you film (e.g. "invite
+  sent"), against the code or docs; leave out a screen whose message the code does not back.
 - **Leave the person's work alone**: film a separate checkout (git worktree or archive) when
   the version to film differs from their working copy; use your own ports and stop only the
   processes you started.
