@@ -2,10 +2,11 @@
 // and a privacy guard that stops the run if a screen looks like it shows real data.
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { launchBrowser } from './tools.mjs';
 
 const STYLE = '*{caret-color:transparent!important;transition:none!important;animation:none!important;scroll-behavior:auto!important}'
-  + '::-webkit-scrollbar{display:none}';
+  + '::-webkit-scrollbar{display:none}*:focus,*:focus-visible{outline:none!important}';
 
 // Fictional-data conventions the guard accepts without complaint.
 const SAFE_EMAIL = /[@.]example\.(com|org|net)$|@[\w.-]+\.(test|example|invalid|localhost)$/i;
@@ -67,6 +68,21 @@ export async function startCapture({
   const boxes = {};
   const problems = [];
 
+  const servers = [];
+  // Start the product (e.g. `npm start`) and wait until it answers on `port`; finish() stops it.
+  async function server(command, { cwd = '.', port, env = {}, timeout = 60000 } = {}) {
+    const child = spawn(command, { cwd, shell: true, detached: process.platform !== 'win32', stdio: 'ignore',
+      env: { ...process.env, PORT: String(port), ...env } });
+    servers.push(child);
+    const start = Date.now();
+    while (Date.now() - start < timeout) {
+      if (child.exitCode !== null) throw new Error(`server "${command}" exited with code ${child.exitCode}`);
+      try { await fetch(`http://localhost:${port}`); console.log(`  server up on :${port}`); return `http://localhost:${port}`; } catch { /* not yet */ }
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    throw new Error(`server "${command}" did not answer on port ${port} within ${timeout / 1000} s`);
+  }
+
   async function page(url, { storageState, headers } = {}) {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor, bypassCSP, storageState, extraHTTPHeaders: headers });
     const p = await ctx.newPage();
@@ -112,6 +128,9 @@ export async function startCapture({
 
   async function finish() {
     await browser.close();
+    for (const child of servers) {
+      try { process.platform === 'win32' ? child.kill() : process.kill(-child.pid, 'SIGTERM'); } catch { /* already gone */ }
+    }
     fs.writeFileSync(path.join(out, 'shots.json'), JSON.stringify({ shots, boxes }, null, 1));
     if (problems.length) {
       console.log('\nCapture problems:');
@@ -125,5 +144,5 @@ export async function startCapture({
     return { shots, boxes, problems };
   }
 
-  return { page, shot, finish, browser };
+  return { server, page, shot, finish, browser };
 }

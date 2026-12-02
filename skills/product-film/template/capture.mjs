@@ -1,9 +1,10 @@
 // Capture real screens of the product on fictional demo data. Run: node capture.mjs
 // One `shot` per screen you want in the film. `targets` are the elements you will highlight,
 // click or focus the camera on; their boxes are measured, never guessed.
+import fs from 'node:fs';
 import { startCapture } from './lib/capture-kit.mjs';
 
-const APP = process.env.APP_URL || 'http://localhost:3000';
+let APP = process.env.APP_URL || 'http://localhost:3000';
 const kit = await startCapture({
   // viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 2,
   // bypassCSP: true,            // only if the product's CSP blocks the capture style
@@ -11,6 +12,10 @@ const kit = await startCapture({
 });
 
 try {
+  // A product you run from code: reset its demo data, then start it on a free port.
+  // fs.cpSync('seed/data.json', 'source/data.json');
+  // APP = await kit.server('npm start', { cwd: 'source', port: 4391 });
+
   // Signed-in product: run `node film.mjs login <url>` first, then pass the saved session:
   // const page = await kit.page(APP, { storageState: 'build/session.json' });
   const page = await kit.page(APP);

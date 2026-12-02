@@ -64,8 +64,8 @@ the person one plain step (for example "install Node from nodejs.org, then tell 
 
 ### 4. Capture real screens
 
-Write `capture.mjs` (the template shows the API: `startCapture`, `page`, `shot` with
-`targets`, `finish`). One `shot` per screen; every element you will highlight, click or frame
+Write `capture.mjs` (the template shows the API: `startCapture`, `server` to start and stop
+the product, `page`, `shot` with `targets`, `finish`). One `shot` per screen; every element you will highlight, click or frame
 goes into `targets` so its box is measured. Drive real flows (approve, send, confirm) through
 the UI and film the result. Done when `node capture.mjs` exits 0: the **privacy guard** kept
 every screenshot and every `targets` box was found.
